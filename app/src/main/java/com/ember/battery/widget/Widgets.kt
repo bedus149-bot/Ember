@@ -30,7 +30,7 @@ import androidx.glance.layout.height
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
-import androidx.glance.unit.ColorProvider
+import androidx.glance.color.ColorProvider
 import com.ember.battery.MainActivity
 import com.ember.battery.data.BatteryReader
 import com.ember.battery.data.BatteryRepo
