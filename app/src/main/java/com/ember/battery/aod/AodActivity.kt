@@ -73,7 +73,7 @@ class AodActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (android.os.Build.VERSION.SDK_INT >= 27) setShowWhenLocked(true)
-        if (android.os.Build.VERSION.SDK_INT >= 27) setTurnScreenOn(false)
+        if (android.os.Build.VERSION.SDK_INT >= 27) setTurnScreenOn(true)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         AodState.visible = true
         setContent {
@@ -87,6 +87,7 @@ class AodActivity : ComponentActivity() {
                     onCamera = ::openCamera,
                     onDismiss = {
                         AodState.suppressUntilUnlock = true
+                        runCatching { (getSystemService(Context.KEYGUARD_SERVICE) as android.app.KeyguardManager).requestDismissKeyguard(this@AodActivity, null) }
                         finishAndRemoveTask()
                     },
                 )
@@ -124,6 +125,7 @@ private fun AodScreen(settings: Settings, onTorch: () -> Unit, onCamera: () -> U
     val snap by BatteryRepo.snapshot.collectAsState()
     val est by BatteryRepo.estimates.collectAsState()
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    val openedAt = remember { System.currentTimeMillis() }
     var lastTouch by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var shift by remember { mutableStateOf(0) }
 
@@ -151,7 +153,9 @@ private fun AodScreen(settings: Settings, onTorch: () -> Unit, onCamera: () -> U
             .fillMaxSize()
             .background(Color.Black)
             .clickable(indication = null, interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }) {
-                if (hidden || dimmed) lastTouch = System.currentTimeMillis() else onDismiss()
+                val t = System.currentTimeMillis()
+                if (t - openedAt < 2000) return@clickable
+                if (hidden || dimmed) lastTouch = t else onDismiss()
             },
         contentAlignment = Alignment.Center,
     ) {
