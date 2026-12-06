@@ -5,7 +5,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import android.content.Intent
 import androidx.glance.GlanceId
+import androidx.glance.LocalContext
 import androidx.glance.GlanceModifier
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
@@ -105,7 +107,7 @@ private fun CompactContent(d: WData) {
     val (label, value) = mainLine(d)
     Row(
         GlanceModifier.fillMaxSize().background(bg).cornerRadius(24.dp).padding(12.dp)
-            .clickable(actionStartActivity<MainActivity>()),
+            .clickable(actionStartActivity(Intent(LocalContext.current, MainActivity::class.java))),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text("${d.snap.level}%", style = TextStyle(color = accent, fontSize = 28.sp, fontWeight = FontWeight.Bold))
@@ -124,7 +126,7 @@ private fun OverviewContent(d: WData) {
     val (label, value) = mainLine(d)
     Column(
         GlanceModifier.fillMaxSize().background(bg).cornerRadius(24.dp).padding(14.dp)
-            .clickable(actionStartActivity<MainActivity>()),
+            .clickable(actionStartActivity(Intent(LocalContext.current, MainActivity::class.java))),
     ) {
         Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("${s.level}%", style = TextStyle(color = accent, fontSize = 36.sp, fontWeight = FontWeight.Bold))
@@ -150,7 +152,7 @@ private fun DashboardContent(d: WData) {
     val (label, value) = mainLine(d)
     Column(
         GlanceModifier.fillMaxSize().background(bg).cornerRadius(24.dp).padding(14.dp)
-            .clickable(actionStartActivity<MainActivity>()),
+            .clickable(actionStartActivity(Intent(LocalContext.current, MainActivity::class.java))),
     ) {
         Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("${s.level}%", style = TextStyle(color = accent, fontSize = 36.sp, fontWeight = FontWeight.Bold))
