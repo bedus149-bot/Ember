@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ember</string>
+    <string name="widget_compact">Ember Compact</string>
+    <string name="widget_overview">Ember Overview</string>
+    <string name="widget_dashboard">Ember Dashboard</string>
+    <string name="widget_compact_desc">Battery level and one smart estimate</string>
+    <string name="widget_overview_desc">Status, temperature, remaining time, rate and health</string>
+    <string name="widget_dashboard_desc">Adds live temperature, voltage, current and wattage</string>
+</resources>

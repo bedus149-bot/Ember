@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ember_bg_light">#FAF9F5</color>
+    <color name="ember_bg_dark">#262624</color>
+    <color name="ember_clay">#D97757</color>
+
+    <style name="Theme.Ember" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ember_bg_light</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.Ember.Aod" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>
