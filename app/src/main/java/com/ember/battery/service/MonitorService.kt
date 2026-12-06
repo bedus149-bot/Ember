@@ -350,17 +350,30 @@ class MonitorService : Service() {
         val launch = when (s.aodTrigger) {
             AodTrigger.CHARGING_START -> !fromLock && !aodShownThisSession
             AodTrigger.LOCK_WHILE_CHARGING_ONCE -> fromLock && !aodShownThisSession
-            AodTrigger.LOCK_WHILE_CHARGING_ALWAYS -> fromLock && !AodState.suppressUntilUnlock
+            AodTrigger.LOCK_WHILE_CHARGING_ALWAYS -> fromLock
         }
-        if (!launch || AodState.visible) return
+        if (!launch) return
         aodShownThisSession = true
         AodState.closeRequested.value = false
-        runCatching {
-            startActivity(
-                Intent(this, AodActivity::class.java)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+        launchAod()
+    }
+
+    private fun launchAod() {
+        val intent = Intent(this, AodActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+        if (!getSystemService(PowerManager::class.java).isInteractive) {
+            val pi = android.app.PendingIntent.getActivity(
+                this, 20, intent,
+                android.app.PendingIntent.FLAG_IMMUTABLE or android.app.PendingIntent.FLAG_UPDATE_CURRENT,
             )
+            val n = Notifier.builder(this, Notifier.CH_AOD, "Ember", "Charging display")
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setCategory(NotificationCompat.CATEGORY_ALARM)
+                .setFullScreenIntent(pi, true)
+                .setTimeoutAfter(20_000)
+            Notifier.post(this, Notifier.ID_AOD, n)
         }
+        runCatching { startActivity(intent) }
     }
 
     private fun updateOngoing(snap: BatterySnapshot, s: Settings) {

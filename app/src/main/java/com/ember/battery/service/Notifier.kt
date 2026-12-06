@@ -24,6 +24,7 @@ object Notifier {
     const val CH_OVERNIGHT = "overnight"
     const val CH_TEMPERATURE = "temperature"
     const val CH_HEALTH = "health"
+    const val CH_AOD = "aod"
 
     const val ID_MONITOR = 1
     const val ID_LIMIT = 2
@@ -31,6 +32,7 @@ object Notifier {
     const val ID_OVERNIGHT = 4
     const val ID_TEMPERATURE = 5
     const val ID_HEALTH = 6
+    const val ID_AOD = 7
 
     fun createChannels(context: Context) {
         val nm = context.getSystemService(NotificationManager::class.java)
@@ -59,7 +61,13 @@ object Notifier {
                 description = "Lets you know when your battery health estimate is ready"
             },
         )
-        nm.createNotificationChannels(channels)
+        val aod = NotificationChannel(CH_AOD, "Charging display", NotificationManager.IMPORTANCE_HIGH).apply {
+            description = "Used to open the always-on charging display on the lock screen"
+            setSound(null, null)
+            enableVibration(false)
+            setShowBadge(false)
+        }
+        nm.createNotificationChannels(channels + aod)
     }
 
     fun openAppIntent(context: Context): PendingIntent = PendingIntent.getActivity(

@@ -42,7 +42,7 @@ data class Settings(
     val healthReadyNotified: Boolean = false,
     // always-on display
     val aodEnabled: Boolean = false,
-    val aodTrigger: AodTrigger = AodTrigger.CHARGING_START,
+    val aodTrigger: AodTrigger = AodTrigger.LOCK_WHILE_CHARGING_ALWAYS,
     val aodClockFont: String = AodCatalog.fonts.first().id,
     val aodHideClock: Boolean = false,
     val aodStyle: String = AodCatalog.styles.first().id,
